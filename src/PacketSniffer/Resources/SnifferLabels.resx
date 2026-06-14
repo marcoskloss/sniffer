@@ -123,14 +123,26 @@
   <data name="Checksum" xml:space="preserve">
     <value>Checksum</value>
   </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
   <data name="ContinueButton" xml:space="preserve">
     <value>Continue</value>
+  </data>
+  <data name="DestinationAddress" xml:space="preserve">
+    <value>Destination Address</value>
   </data>
   <data name="DestinationPort" xml:space="preserve">
     <value>Destination Port</value>
   </data>
   <data name="Details" xml:space="preserve">
     <value>Details</value>
+  </data>
+  <data name="FilterAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="FlowLabel" xml:space="preserve">
+    <value>Flow Label</value>
   </data>
   <data name="FlagAck" xml:space="preserve">
     <value>ACK</value>
@@ -144,6 +156,9 @@
   <data name="FlagSyn" xml:space="preserve">
     <value>SYN</value>
   </data>
+  <data name="HopLimit" xml:space="preserve">
+    <value>Hop Limit</value>
+  </data>
   <data name="Information" xml:space="preserve">
     <value>Information</value>
   </data>
@@ -156,8 +171,23 @@
   <data name="Length" xml:space="preserve">
     <value>Length</value>
   </data>
+  <data name="MessageType" xml:space="preserve">
+    <value>Message Type</value>
+  </data>
+  <data name="NeighborAdvertisement" xml:space="preserve">
+    <value>Neighbor Advertisement</value>
+  </data>
+  <data name="NeighborSolicitation" xml:space="preserve">
+    <value>Neighbor Solicitation</value>
+  </data>
+  <data name="NextHeader" xml:space="preserve">
+    <value>Next Header</value>
+  </data>
   <data name="PacketSnifferTitle" xml:space="preserve">
     <value>Packet Sniffer</value>
+  </data>
+  <data name="PayloadLength" xml:space="preserve">
+    <value>Payload Length</value>
   </data>
   <data name="PortSummary" xml:space="preserve">
     <value>:{0} → :{1}</value>
@@ -168,14 +198,26 @@
   <data name="Received" xml:space="preserve">
     <value>Received</value>
   </data>
+  <data name="RouterAdvertisement" xml:space="preserve">
+    <value>Router Advertisement</value>
+  </data>
+  <data name="RouterSolicitation" xml:space="preserve">
+    <value>Router Solicitation</value>
+  </data>
   <data name="SectionFlags" xml:space="preserve">
     <value>Flags</value>
   </data>
   <data name="SectionIcmpHeader" xml:space="preserve">
     <value>ICMP Header</value>
   </data>
+  <data name="SectionIcmpv6Header" xml:space="preserve">
+    <value>ICMPv6 Header</value>
+  </data>
   <data name="SectionIpHeader" xml:space="preserve">
     <value>IP Header</value>
+  </data>
+  <data name="SectionIpv6Header" xml:space="preserve">
+    <value>IPv6 Header</value>
   </data>
   <data name="SectionSequenceError" xml:space="preserve">
     <value>Sequence Error</value>
@@ -198,6 +240,9 @@
   <data name="SequenceNumber" xml:space="preserve">
     <value>Sequence Number</value>
   </data>
+  <data name="SourceAddress" xml:space="preserve">
+    <value>Source Address</value>
+  </data>
   <data name="SourcePort" xml:space="preserve">
     <value>Source Port</value>
   </data>
@@ -210,8 +255,14 @@
   <data name="Time" xml:space="preserve">
     <value>Time</value>
   </data>
+  <data name="TrafficClass" xml:space="preserve">
+    <value>Traffic Class</value>
+  </data>
   <data name="Ttl" xml:space="preserve">
     <value>TTL</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Type</value>
   </data>
   <data name="TypeCode" xml:space="preserve">
     <value>Type Code</value>
@@ -219,7 +270,46 @@
   <data name="UsageSummary" xml:space="preserve">
     <value>{0}: {1}/s | {2}: {3}/s</value>
   </data>
+  <data name="Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
   <data name="WindowSize" xml:space="preserve">
     <value>Window Size</value>
+  </data>
+  <data name="ChecksumStatus" xml:space="preserve">
+    <value>Checksum Status</value>
+  </data>
+  <data name="ChecksumValid" xml:space="preserve">
+    <value>Valid</value>
+  </data>
+  <data name="ChecksumInvalid" xml:space="preserve">
+    <value>Invalid</value>
+  </data>
+  <data name="ChecksumExpected" xml:space="preserve">
+    <value>Expected</value>
+  </data>
+  <data name="ChecksumReceived" xml:space="preserve">
+    <value>Received</value>
+  </data>
+  <data name="TabPackets" xml:space="preserve">
+    <value>Packets</value>
+  </data>
+  <data name="TabFlows" xml:space="preserve">
+    <value>IPv6 Flows</value>
+  </data>
+  <data name="FlowLabelColumn" xml:space="preserve">
+    <value>Flow Label</value>
+  </data>
+  <data name="PacketCount" xml:space="preserve">
+    <value>Packets</value>
+  </data>
+  <data name="FirstSeen" xml:space="preserve">
+    <value>First Seen</value>
+  </data>
+  <data name="LastSeen" xml:space="preserve">
+    <value>Last Seen</value>
+  </data>
+  <data name="FlowDuration" xml:space="preserve">
+    <value>Duration</value>
   </data>
 </root>
