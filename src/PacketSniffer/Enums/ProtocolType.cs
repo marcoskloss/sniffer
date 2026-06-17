@@ -4,6 +4,8 @@
     {
         TCP,
         UDP,
-        ICMP
+        ICMP,
+        ICMPv6,
+        IPv6
     }
 }
