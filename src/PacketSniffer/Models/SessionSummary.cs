@@ -7,6 +7,8 @@
         public int Icmp { get; private set; }
         public int Icmpv6 { get; private set; }
         public int Ipv6 { get; private set; }
+        public int Http { get; private set; }
+        public int Quic { get; private set; }
         public int Others { get; private set; }
         public int Total { get; private set; }
 
@@ -39,12 +41,24 @@
             Total++;
         }
 
+        public void IncrementHttp()
+        {
+            Http++;
+            Total++;
+        }
+
+        public void IncrementQuic()
+        {
+            Quic++;
+            Total++;
+        }
+
         public void IncrementOthers()
         {
             Others++;
             Total++;
         }
 
-        public void Reset() => Tcp = Udp = Icmp = Icmpv6 = Others = Total = 0;
+        public void Reset() => Tcp = Udp = Icmp = Icmpv6 = Http = Quic = Others = Total = 0;
     }
 }

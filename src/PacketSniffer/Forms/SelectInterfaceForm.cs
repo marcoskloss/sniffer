@@ -172,7 +172,13 @@ namespace PacketSniffer.Forms
 
             var snifferForm = new SnifferForm(item.CaptureDevice);
 
-            snifferForm.FormClosed += (s, args) => Close();
+            snifferForm.FormClosed += (s, args) =>
+            {
+                if (snifferForm.ReturnToInterfaceSelection)
+                    Show();
+                else
+                    Close();
+            };
 
             snifferForm.Show();
 
