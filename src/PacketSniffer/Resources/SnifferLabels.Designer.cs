@@ -644,5 +644,149 @@ namespace PacketSniffer.Resources {
                 return ResourceManager.GetString("FlowDuration", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to HTTP Header.
+        /// </summary>
+        public static string SectionHttpHeader {
+            get {
+                return ResourceManager.GetString("SectionHttpHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to QUIC Header.
+        /// </summary>
+        public static string SectionQuicHeader {
+            get {
+                return ResourceManager.GetString("SectionQuicHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Method.
+        /// </summary>
+        public static string HttpMethod {
+            get {
+                return ResourceManager.GetString("HttpMethod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to URI.
+        /// </summary>
+        public static string HttpUri {
+            get {
+                return ResourceManager.GetString("HttpUri", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version.
+        /// </summary>
+        public static string HttpVersion {
+            get {
+                return ResourceManager.GetString("HttpVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status Code.
+        /// </summary>
+        public static string HttpStatusCode {
+            get {
+                return ResourceManager.GetString("HttpStatusCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reason.
+        /// </summary>
+        public static string HttpReasonPhrase {
+            get {
+                return ResourceManager.GetString("HttpReasonPhrase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Host.
+        /// </summary>
+        public static string HttpHost {
+            get {
+                return ResourceManager.GetString("HttpHost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User-Agent.
+        /// </summary>
+        public static string HttpUserAgent {
+            get {
+                return ResourceManager.GetString("HttpUserAgent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Header Form.
+        /// </summary>
+        public static string QuicHeaderForm {
+            get {
+                return ResourceManager.GetString("QuicHeaderForm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version.
+        /// </summary>
+        public static string QuicVersion {
+            get {
+                return ResourceManager.GetString("QuicVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to DCID.
+        /// </summary>
+        public static string QuicDcid {
+            get {
+                return ResourceManager.GetString("QuicDcid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Long.
+        /// </summary>
+        public static string QuicHeaderLong {
+            get {
+                return ResourceManager.GetString("QuicHeaderLong", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Short.
+        /// </summary>
+        public static string QuicHeaderShort {
+            get {
+                return ResourceManager.GetString("QuicHeaderShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Version e Connection ID não disponíveis neste formato.
+        /// </summary>
+        public static string QuicShortHeaderNote {
+            get {
+                return ResourceManager.GetString("QuicShortHeaderNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ← Back.
+        /// </summary>
+        public static string BackButton {
+            get {
+                return ResourceManager.GetString("BackButton", resourceCulture);
+            }
+        }
     }
 }

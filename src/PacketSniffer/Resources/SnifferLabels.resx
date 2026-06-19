@@ -312,4 +312,52 @@
   <data name="FlowDuration" xml:space="preserve">
     <value>Duration</value>
   </data>
+  <data name="SectionHttpHeader" xml:space="preserve">
+    <value>HTTP Header</value>
+  </data>
+  <data name="SectionQuicHeader" xml:space="preserve">
+    <value>QUIC Header</value>
+  </data>
+  <data name="HttpMethod" xml:space="preserve">
+    <value>Method</value>
+  </data>
+  <data name="HttpUri" xml:space="preserve">
+    <value>URI</value>
+  </data>
+  <data name="HttpVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="HttpStatusCode" xml:space="preserve">
+    <value>Status Code</value>
+  </data>
+  <data name="HttpReasonPhrase" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="HttpHost" xml:space="preserve">
+    <value>Host</value>
+  </data>
+  <data name="HttpUserAgent" xml:space="preserve">
+    <value>User-Agent</value>
+  </data>
+  <data name="QuicHeaderForm" xml:space="preserve">
+    <value>Header Form</value>
+  </data>
+  <data name="QuicVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="QuicDcid" xml:space="preserve">
+    <value>DCID</value>
+  </data>
+  <data name="QuicHeaderLong" xml:space="preserve">
+    <value>Long</value>
+  </data>
+  <data name="QuicHeaderShort" xml:space="preserve">
+    <value>Short</value>
+  </data>
+  <data name="QuicShortHeaderNote" xml:space="preserve">
+    <value>Version e Connection ID não disponíveis neste formato</value>
+  </data>
+  <data name="BackButton" xml:space="preserve">
+    <value>← Back</value>
+  </data>
 </root>

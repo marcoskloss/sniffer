@@ -16,6 +16,8 @@ namespace PacketSniffer.Forms
 
         private bool _isRunning;
 
+        public bool ReturnToInterfaceSelection { get; private set; }
+
         public SnifferForm(ICaptureDevice device)
         {
             InitializeComponent();
@@ -30,6 +32,8 @@ namespace PacketSniffer.Forms
                 new IcmpBuilder(),
                 new ICMPv6Builder(),
                 new IPv6Builder(),
+                new HttpBuilder(),
+                new QuicBuilder(),
                 _flowTracker
             );
 
@@ -44,6 +48,8 @@ namespace PacketSniffer.Forms
             protocolFilterCombo.Items.Add(SnifferLabels.FilterAll);
             protocolFilterCombo.Items.Add("TCP");
             protocolFilterCombo.Items.Add("UDP");
+            protocolFilterCombo.Items.Add("HTTP");
+            protocolFilterCombo.Items.Add("QUIC");
             protocolFilterCombo.Items.Add("ICMP");
             protocolFilterCombo.Items.Add("ICMPv6");
             protocolFilterCombo.Items.Add("IPv6");
@@ -73,6 +79,20 @@ namespace PacketSniffer.Forms
 
                 startStopButton.Text = SnifferLabels.StartButton;
             }
+        }
+
+        private void backButton_Click(object sender, EventArgs e)
+        {
+            if (_isRunning)
+            {
+                _device.StopCapture();
+                _device.OnPacketArrival -= _processor.OnPacketArrival;
+                _device.Close();
+                _isRunning = false;
+            }
+
+            ReturnToInterfaceSelection = true;
+            Close();
         }
 
         private void OnPacketParsed(PacketRecord entry)

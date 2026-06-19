@@ -6,6 +6,8 @@
         UDP,
         ICMP,
         ICMPv6,
-        IPv6
+        IPv6,
+        HTTP,
+        QUIC
     }
 }

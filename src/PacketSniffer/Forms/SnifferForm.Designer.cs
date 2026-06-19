@@ -8,6 +8,7 @@ namespace PacketSniffer.Forms
 
         private Panel cardPanel;
         private Button startStopButton;
+        private Button backButton;
         private ComboBox protocolFilterCombo;
         private Label filterLabel;
         private TabControl mainTabControl;
@@ -50,6 +51,7 @@ namespace PacketSniffer.Forms
             DataGridViewCellStyle flowGridCellStyle3 = new DataGridViewCellStyle();
             cardPanel = new Panel();
             startStopButton = new Button();
+            backButton = new Button();
             filterLabel = new Label();
             protocolFilterCombo = new ComboBox();
             mainTabControl = new TabControl();
@@ -82,6 +84,7 @@ namespace PacketSniffer.Forms
             // cardPanel
             // 
             cardPanel.BackColor = Color.White;
+            cardPanel.Controls.Add(backButton);
             cardPanel.Controls.Add(startStopButton);
             cardPanel.Controls.Add(filterLabel);
             cardPanel.Controls.Add(protocolFilterCombo);
@@ -107,6 +110,21 @@ namespace PacketSniffer.Forms
             startStopButton.Text = SnifferLabels.StartButton;
             startStopButton.UseVisualStyleBackColor = false;
             startStopButton.Click += startStopButton_Click;
+            // 
+            // backButton
+            // 
+            backButton.BackColor = Color.FromArgb(107, 114, 128);
+            backButton.FlatAppearance.BorderSize = 0;
+            backButton.FlatStyle = FlatStyle.Flat;
+            backButton.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            backButton.ForeColor = Color.White;
+            backButton.Location = new Point(670, 30);
+            backButton.Name = "backButton";
+            backButton.Size = new Size(130, 38);
+            backButton.TabIndex = 7;
+            backButton.Text = SnifferLabels.BackButton;
+            backButton.UseVisualStyleBackColor = false;
+            backButton.Click += backButton_Click;
             // 
             // filterLabel
             // 
