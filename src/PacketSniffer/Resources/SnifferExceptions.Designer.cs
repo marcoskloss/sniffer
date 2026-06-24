@@ -68,5 +68,17 @@ namespace PacketSniffer.Resources {
                 return ResourceManager.GetString("MissingInterfaceSelectionException", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Packet capture driver was not found.
+        ///
+        ///Windows: install Npcap.
+        ///Linux: install libpcap..
+        /// </summary>
+        internal static string MissingNpcapInstallationException {
+            get {
+                return ResourceManager.GetString("MissingNpcapInstallationException", resourceCulture);
+            }
+        }
     }
 }

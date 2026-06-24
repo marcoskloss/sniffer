@@ -1,7 +1,7 @@
 using System.Text;
 using PacketDotNet;
 using PacketSniffer.Builders.Abstractions;
-using PacketSniffer.Enums;
+using PacketSniffer.Common.Enums;
 using PacketSniffer.Models;
 using PacketSniffer.Resources;
 
@@ -48,7 +48,6 @@ namespace PacketSniffer.Builders
             if (httpSection is null)
                 return null;
 
-            // Extract Host and User-Agent headers
             string? host = ExtractHeader(lines, "Host:");
             string? userAgent = ExtractHeader(lines, "User-Agent:");
 
@@ -86,7 +85,6 @@ namespace PacketSniffer.Builders
 
         private static List<string>? ParseRequestLine(string firstLine)
         {
-            // Split into at most 3 tokens: method, URI, version
             string[] tokens = firstLine.Split(' ', 3);
 
             if (tokens.Length < 3)
@@ -108,7 +106,6 @@ namespace PacketSniffer.Builders
 
         private static List<string>? ParseStatusLine(string firstLine)
         {
-            // Split into at most 3 tokens: version, status code, reason phrase
             string[] tokens = firstLine.Split(' ', 3);
 
             if (tokens.Length < 3)

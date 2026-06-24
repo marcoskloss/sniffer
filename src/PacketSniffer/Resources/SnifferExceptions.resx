@@ -120,4 +120,10 @@
   <data name="MissingInterfaceSelectionException" xml:space="preserve">
     <value>A network interface must be selected before starting the capture.</value>
   </data>
+  <data name="MissingNpcapInstallationException" xml:space="preserve">
+    <value>Packet capture driver was not found.
+
+Windows: install Npcap.
+Linux: install libpcap.</value>
+  </data>
 </root>

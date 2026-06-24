@@ -1,4 +1,4 @@
-﻿using PacketSniffer.Enums;
+﻿using PacketSniffer.Common.Enums;
 
 namespace PacketSniffer.Models
 {

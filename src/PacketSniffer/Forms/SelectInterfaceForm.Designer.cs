@@ -36,6 +36,7 @@ namespace PacketSniffer.Forms
             usageTimer = new System.Windows.Forms.Timer(components);
             cardPanel.SuspendLayout();
             SuspendLayout();
+
             // 
             // cardPanel
             // 
@@ -50,6 +51,7 @@ namespace PacketSniffer.Forms
             cardPanel.Name = "cardPanel";
             cardPanel.Size = new Size(664, 344);
             cardPanel.TabIndex = 0;
+
             // 
             // titleLabel
             // 
@@ -61,6 +63,7 @@ namespace PacketSniffer.Forms
             titleLabel.Size = new Size(207, 32);
             titleLabel.TabIndex = 0;
             titleLabel.Text = SnifferLabels.SelectInterfaceFormCardTitle;
+
             // 
             // subtitleLabel
             // 
@@ -72,6 +75,7 @@ namespace PacketSniffer.Forms
             subtitleLabel.Size = new Size(346, 17);
             subtitleLabel.TabIndex = 1;
             subtitleLabel.Text = SnifferLabels.SelectInterfaceFormCardSubtitle;
+
             // 
             // interfacesComboBox
             // 
@@ -84,6 +88,7 @@ namespace PacketSniffer.Forms
             interfacesComboBox.Size = new Size(588, 25);
             interfacesComboBox.TabIndex = 1;
             interfacesComboBox.SelectedIndexChanged += interfacesComboBox_SelectedIndexChanged;
+
             // 
             // usageLabel
             // 
@@ -95,6 +100,7 @@ namespace PacketSniffer.Forms
             usageLabel.Size = new Size(203, 17);
             usageLabel.TabIndex = 2;
             usageLabel.Text = string.Format(SnifferLabels.UsageSummary, SnifferLabels.Received, FormatBytes(0), SnifferLabels.Sent, FormatBytes(0));
+            
             // 
             // usageChartPanel
             // 
@@ -104,6 +110,7 @@ namespace PacketSniffer.Forms
             usageChartPanel.Size = new Size(588, 78);
             usageChartPanel.TabIndex = 2;
             usageChartPanel.Paint += usageChartPanel_Paint;
+
             // 
             // continueButton
             // 
@@ -121,10 +128,12 @@ namespace PacketSniffer.Forms
             continueButton.Text = SnifferLabels.ContinueButton;
             continueButton.UseVisualStyleBackColor = false;
             continueButton.Click += continueButton_Click;
+
             // 
             // usageTimer
             // 
             usageTimer.Tick += usageTimer_Tick;
+
             // 
             // SelectInterfaceForm
             // 

@@ -1,5 +1,5 @@
 using PacketDotNet;
-using PacketSniffer.Enums;
+using PacketSniffer.Common.Enums;
 using PacketSniffer.Resources;
 
 namespace PacketSniffer.Builders

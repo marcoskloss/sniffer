@@ -9,7 +9,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Resources\Icons\load.svg" />
+    <None Remove="Resources\Icons\save.svg" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="SharpPcap" Version="6.3.1" />
+    <PackageReference Include="Svg" Version="3.4.7" />
   </ItemGroup>
 
   <ItemGroup>
@@ -17,6 +23,11 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>SnifferExceptions.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\SnifferIcons.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>SnifferIcons.resx</DependentUpon>
     </Compile>
     <Compile Update="Resources\SnifferLabels.Designer.cs">
       <DesignTime>True</DesignTime>
@@ -30,10 +41,20 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>SnifferExceptions.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Update="Resources\SnifferIcons.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>SnifferIcons.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Update="Resources\SnifferLabels.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>SnifferLabels.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Resources\Icons\report.svg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>
