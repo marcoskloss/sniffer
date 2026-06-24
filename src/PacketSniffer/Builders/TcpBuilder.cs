@@ -1,8 +1,8 @@
 ﻿using PacketDotNet;
 using PacketSniffer.Resources;
 using PacketSniffer.Builders.Abstractions;
+using PacketSniffer.Common.Enums;
 using PacketSniffer.Core;
-using PacketSniffer.Enums;
 using PacketSniffer.Models;
 
 namespace PacketSniffer.Builders

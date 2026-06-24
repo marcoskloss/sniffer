@@ -1,6 +1,6 @@
 using PacketDotNet;
 using PacketSniffer.Builders.Abstractions;
-using PacketSniffer.Enums;
+using PacketSniffer.Common.Enums;
 using PacketSniffer.Models;
 using PacketSniffer.Resources;
 

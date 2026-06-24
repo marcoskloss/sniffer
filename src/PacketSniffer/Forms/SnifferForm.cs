@@ -1,7 +1,7 @@
-﻿using SharpPcap;
+﻿using Svg;
+using SharpPcap;
 using PacketSniffer.Builders;
 using PacketSniffer.Core;
-using PacketSniffer.Enums;
 using PacketSniffer.Models;
 using PacketSniffer.Resources;
 
@@ -21,6 +21,9 @@ namespace PacketSniffer.Forms
         public SnifferForm(ICaptureDevice device)
         {
             InitializeComponent();
+
+            SetButtonIcon(summaryButton, SnifferIcons.report);
+
             _device = device;
 
             var seqTracker = new SeqTracker();
@@ -72,24 +75,13 @@ namespace PacketSniffer.Forms
                 startStopButton.Text = SnifferLabels.StopButton;
             }
             else
-            {
-                _device.StopCapture();
-                _device.OnPacketArrival -= _processor.OnPacketArrival;
-                _device.Close();
-
-                startStopButton.Text = SnifferLabels.StartButton;
-            }
+                PauseCapture();
         }
 
         private void backButton_Click(object sender, EventArgs e)
         {
             if (_isRunning)
-            {
-                _device.StopCapture();
-                _device.OnPacketArrival -= _processor.OnPacketArrival;
-                _device.Close();
-                _isRunning = false;
-            }
+                PauseCapture();
 
             ReturnToInterfaceSelection = true;
             Close();
@@ -110,8 +102,23 @@ namespace PacketSniffer.Forms
         {
             _allRecords.Add(entry);
 
-            if (MatchesFilter(entry))
-                logsGrid.Rows.Add(entry.Time, entry.Protocol, entry.Source, entry.Destination, entry.Summary);
+            if (!MatchesFilter(entry))
+                return;
+
+            var shouldAutoScroll =
+                logsGrid.RowCount == 0 ||
+                logsGrid.FirstDisplayedScrollingRowIndex + logsGrid.DisplayedRowCount(false)
+                >= logsGrid.RowCount - 1;
+
+            var rowIndex = logsGrid.Rows.Add(
+                entry.Time,
+                entry.Protocol,
+                entry.Source,
+                entry.Destination,
+                entry.Summary);
+
+            if (shouldAutoScroll)
+                logsGrid.FirstDisplayedScrollingRowIndex = rowIndex;
         }
 
         private void OnFlowUpdated(FlowRecord flow)
@@ -129,23 +136,26 @@ namespace PacketSniffer.Forms
         {
             var flowLabelHex = $"0x{flow.FlowLabel:X5}";
 
-            // Search for existing row with this flow
             foreach (DataGridViewRow row in flowsGrid.Rows)
             {
                 if (row.Cells[0].Value?.ToString() == flowLabelHex &&
                     row.Cells[1].Value?.ToString() == flow.Source &&
                     row.Cells[2].Value?.ToString() == flow.Destination)
                 {
-                    // Update existing row
                     row.Cells[3].Value = flow.PacketCount;
                     row.Cells[5].Value = flow.LastSeen.ToString("HH:mm:ss");
                     row.Cells[6].Value = flow.Duration;
+
                     return;
                 }
             }
 
-            // Add new row
-            flowsGrid.Rows.Add(
+            var shouldAutoScroll =
+                flowsGrid.RowCount == 0 ||
+                flowsGrid.FirstDisplayedScrollingRowIndex + flowsGrid.DisplayedRowCount(false)
+                >= flowsGrid.RowCount - 1;
+
+            var rowIndex = flowsGrid.Rows.Add(
                 flowLabelHex,
                 flow.Source,
                 flow.Destination,
@@ -153,6 +163,9 @@ namespace PacketSniffer.Forms
                 flow.FirstSeen.ToString("HH:mm:ss"),
                 flow.LastSeen.ToString("HH:mm:ss"),
                 flow.Duration);
+
+            if (shouldAutoScroll)
+                flowsGrid.FirstDisplayedScrollingRowIndex = rowIndex;
         }
 
         private bool MatchesFilter(PacketRecord entry)
@@ -176,8 +189,31 @@ namespace PacketSniffer.Forms
             foreach (var entry in _allRecords)
             {
                 if (MatchesFilter(entry))
-                    logsGrid.Rows.Add(entry.Time, entry.Protocol, entry.Source, entry.Destination, entry.Summary);
+                    logsGrid.Rows.Add(
+                        entry.Time,
+                        entry.Protocol,
+                        entry.Source,
+                        entry.Destination,
+                        entry.Summary);
             }
+
+            if (logsGrid.RowCount > 0)
+                logsGrid.FirstDisplayedScrollingRowIndex = logsGrid.RowCount - 1;
+        }
+
+        private void mainTabControl_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            detailsTreeView.Nodes.Clear();
+        }
+
+        private void summaryButton_Click(object sender, EventArgs e)
+        {
+            if (_isRunning)
+                PauseCapture();
+
+            using var summaryForm = new SummaryForm(_processor.SessionSummary);
+
+            summaryForm.ShowDialog(this);
         }
 
         private void logsGrid_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -185,7 +221,6 @@ namespace PacketSniffer.Forms
             if (e.RowIndex < 0)
                 return;
 
-            // Map the visible row back to the original record
             var visibleIndex = 0;
             PacketRecord? entry = null;
 
@@ -214,9 +249,27 @@ namespace PacketSniffer.Forms
 
                 foreach (var field in fields)
                     sectionNode.Nodes.Add(field);
-
-                sectionNode.Expand();
             }
+        }
+
+        private void PauseCapture()
+        {
+            _device.StopCapture();
+            _device.OnPacketArrival -= _processor.OnPacketArrival;
+            _device.Close();
+
+            _isRunning = false;
+            startStopButton.Text = SnifferLabels.StartButton;
+        }
+
+        private void SetButtonIcon(Button button, byte[] icon, int size = 22)
+        {
+            using var stream = new MemoryStream(icon);
+
+            var svg = SvgDocument.Open<SvgDocument>(stream);
+
+            button.Image = svg.Draw(size, size);
+            button.ImageAlign = ContentAlignment.MiddleCenter;
         }
     }
 }

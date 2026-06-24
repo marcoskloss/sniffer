@@ -358,6 +358,15 @@
     <value>Version e Connection ID não disponíveis neste formato</value>
   </data>
   <data name="BackButton" xml:space="preserve">
-    <value>← Back</value>
+    <value>Back</value>
+  </data>
+  <data name="SummaryFormCardTitle" xml:space="preserve">
+    <value>Session Summary</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="SummaryFormCardSubtitle" xml:space="preserve">
+    <value>Captured protocols in this session</value>
   </data>
 </root>

@@ -4,7 +4,7 @@ namespace PacketSniffer.Core
 {
     public class SeqTracker
     {
-        private readonly Dictionary<string, uint?> _tracker = new();
+        private readonly Dictionary<string, uint?> _tracker = [];
 
         public string? Check(IPPacket ip, TcpPacket tcp)
         {

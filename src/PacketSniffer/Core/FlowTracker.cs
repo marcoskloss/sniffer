@@ -15,12 +15,15 @@ namespace PacketSniffer.Core
             if (_flows.TryGetValue(key, out var existing))
             {
                 existing.IncrementPacket();
+
                 FlowUpdated?.Invoke(existing);
             }
             else
             {
-                var flow = new FlowRecord(flowLabel, source, destination);
+                var flow = FlowRecord.Create(flowLabel, source, destination);
+
                 _flows[key] = flow;
+
                 FlowUpdated?.Invoke(flow);
             }
         }

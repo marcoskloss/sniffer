@@ -37,10 +37,10 @@ namespace PacketSniffer.Forms
                     device.Description.Contains(ni.Description, StringComparison.OrdinalIgnoreCase) ||
                     ni.Description.Contains(device.Description, StringComparison.OrdinalIgnoreCase));
 
-                interfacesComboBox.Items.Add(NetworkDeviceItem.Create(device, networkInterface));
+                interfacesComboBox.Items.Add(NetworkDevice.Create(device, networkInterface));
             }
 
-            interfacesComboBox.DisplayMember = nameof(NetworkDeviceItem.Description);
+            interfacesComboBox.DisplayMember = nameof(NetworkDevice.Description);
 
             if (interfacesComboBox.Items.Count > 0)
                 interfacesComboBox.SelectedIndex = 0;
@@ -50,7 +50,7 @@ namespace PacketSniffer.Forms
         {
             samples.Clear();
 
-            if (interfacesComboBox.SelectedItem is not NetworkDeviceItem item)
+            if (interfacesComboBox.SelectedItem is not NetworkDevice item)
                 return;
 
             selectedNetworkInterface = item.NetworkInterface;
@@ -164,7 +164,7 @@ namespace PacketSniffer.Forms
 
         private void continueButton_Click(object sender, EventArgs e)
         {
-            if (interfacesComboBox.SelectedItem is not NetworkDeviceItem item)
+            if (interfacesComboBox.SelectedItem is not NetworkDevice item)
             {
                 MessageBox.Show(SnifferExceptions.MissingInterfaceSelectionException);
                 return;
